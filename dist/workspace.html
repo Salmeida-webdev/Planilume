@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153f39" />
+    <meta name="description" content="Prepare, valide e explore seus dados. O Planilume processa CSVs no navegador e permite salvar bases na nuvem por escolha sua." />
+    <title>Planilume — espaço de dados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/planilume-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="index.html" aria-label="Planilume, apresentação">
+          <img src="assets/planilume-logo-light.png" alt="Planilume" />
+        </a>
+        <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+        <nav class="main-nav" aria-label="Navegação do espaço de trabalho">
+          <button class="nav-link active" data-view="bases"><span class="nav-icon"><img src="assets/icons/home.png" alt="" aria-hidden="true" /></span><span>Início</span></button>
+          <button class="nav-link" data-view="data" disabled><span class="nav-icon"><img src="assets/icons/table.png" alt="" aria-hidden="true" /></span><span>Minha base</span></button>
+          <button class="nav-link" data-view="quality" disabled><span class="nav-icon"><img src="assets/icons/quality.png" alt="" aria-hidden="true" /></span><span>Qualidade</span></button>
+          <button class="nav-link" data-view="analysis" disabled><span class="nav-icon"><img src="assets/icons/analysis.png" alt="" aria-hidden="true" /></span><span>Análise visual</span></button>
+          <button class="nav-link" data-view="history" disabled><span class="nav-icon"><img src="assets/icons/transform.png" alt="" aria-hidden="true" /></span><span>Transformações</span></button>
+        </nav>
+        <p class="nav-hint" id="nav-hint">Carregue uma base para liberar as ferramentas.</p>
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-mark" aria-hidden="true"><img src="assets/icons/lock.png" alt="" /></span>
+          <div><strong>Processamento local por padrão</strong><p>O CSV fica no navegador. Só é enviado à Cloudflare se você escolher salvar na nuvem.</p></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+          <div class="crumb"><a href="index.html">Planilume</a><b>/</b><span id="crumb-current">Início</span></div>
+          <div class="top-actions">
+            <span class="save-status" id="save-status" aria-live="polite"><i></i><span>Pronto para começar</span></span>
+            <button class="button button-light account-button" id="account-button" aria-label="Entrar ou criar conta para salvar na nuvem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4"></path><path d="M5 16.5v3h14v-3"></path></svg><span>Entrar</span></button>
+            <button class="button button-green cloud-save-button hidden" id="top-cloud-save" aria-label="Salvar base na nuvem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.3 18.4h10.4a3.8 3.8 0 0 0 .6-7.5 6.1 6.1 0 0 0-11.8-1.5 4.6 4.6 0 0 0 .8 9Z"></path><path d="M12 10.5v7m0 0 2.5-2.5M12 17.5 9.5 15"></path></svg><span class="cloud-save-label">Salvar na nuvem</span></button>
+            <button class="button button-light top-import" id="top-import">＋ Importar CSV</button>
+            <button class="button button-light hidden" id="top-undo" disabled>↶ Desfazer</button>
+            <button class="button button-dark hidden" id="top-export">↓ Exportar</button>
+          </div>
+        </header>
+
+        <section class="content" id="app-content" aria-live="polite"></section>
+        <footer class="site-footer"><span>Seus dados, no seu ritmo.</span><span class="demo-disclaimer">As bases de exemplo usam dados fictícios.</span><span>Desenvolvido por LMX Soluções Digitais/Segundo Almeida</span></footer>
+      </main>
+    </div>
+    <input id="csv-file" type="file" accept=".csv,text/csv,text/plain" hidden />
+    <div id="modal-host"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

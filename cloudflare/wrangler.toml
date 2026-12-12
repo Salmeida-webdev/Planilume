@@ -1,0 +1,18 @@
+name = "planilume-cloud-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "planilume-prod"
+database_id = "ff296cc1-e317-4689-b8c5-ae52c31c9859"
+
+[[d1_databases]]
+binding = "DEMO_DB"
+database_name = "planilume-demo"
+database_id = "b0aa8acc-90ec-4d99-b6ae-ec619cd8ccee"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "planilume-private"

@@ -1,0 +1,9 @@
+{
+  "name": "planilume",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check dist/app.js && node --check cloudflare/worker.js",
+    "test:worker": "node cloudflare/tests/worker.integration.mjs"
+  }
+}

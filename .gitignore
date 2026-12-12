@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+.openai/
+node_modules/
+npm-debug.log*
