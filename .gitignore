@@ -4,6 +4,7 @@
 !.env.example
 .dev.vars
 .wrangler/
+.netlify/
 .openai/
 node_modules/
 npm-debug.log*
